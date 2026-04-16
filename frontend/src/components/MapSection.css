@@ -1,0 +1,159 @@
+.section-map {
+  padding: 5rem 0;
+  background: var(--dark-bg);
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  margin-top: 3rem;
+  height: 560px;
+}
+
+@media (max-width: 860px) {
+  .map-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}
+
+/* ── Sidebar ── */
+.map-sidebar {
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255,255,255,0.07);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+.map-sidebar h3 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.map-search-input {
+  width: 100%;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+}
+.map-search-input:focus { border-color: var(--primary); }
+.map-search-input::placeholder { color: #64748B; }
+
+/* Vibe Chips */
+.vibe-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.vibe-chip {
+  padding: 0.35rem 0.75rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: transparent;
+  color: #94A3B8;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.vibe-chip.active, .vibe-chip:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* Location cards */
+.map-location-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+  overflow-y: auto;
+}
+.map-location-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.map-location-card:hover, .map-location-card.active {
+  border-color: var(--primary);
+  background: rgba(14,165,233,0.1);
+}
+.map-location-card h4 {
+  color: #F8FAFC;
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+}
+.map-location-card p {
+  color: #94A3B8;
+  font-size: 0.8rem;
+  margin: 0 0 0.4rem;
+}
+.map-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.map-card-type {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 20px;
+  background: rgba(14,165,233,0.15);
+  color: var(--primary);
+}
+.map-card-rating {
+  color: #FBBF24;
+  font-size: 0.8rem;
+}
+
+/* ── Map panel ── */
+.map-panel {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+  position: relative;
+}
+
+/* Leaflet attribution override for dark theme */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 16px;
+}
+.leaflet-control-attribution {
+  background: rgba(15,23,42,0.8) !important;
+  color: #64748B !important;
+}
+.leaflet-control-attribution a { color: var(--primary) !important; }
+
+/* Route Instructions */
+.route-info-box {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: rgba(15,23,42,0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 1rem;
+  z-index: 1000;
+  min-width: 220px;
+}
+.route-info-box h4 { color: #fff; margin: 0 0 0.5rem; font-size: 0.95rem; }
+.route-info-box p  { color: #94A3B8; font-size: 0.85rem; margin: 0; }

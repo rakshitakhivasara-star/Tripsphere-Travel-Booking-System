@@ -1,0 +1,287 @@
+.section-flights {
+  padding: 6rem 0;
+  background: #0F172A; /* consistent bg */
+}
+
+.flight-search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  background: rgba(30, 41, 59, 0.7);
+  padding: 2rem;
+  border-radius: 15px;
+  align-items: flex-end;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 3rem;
+  backdrop-filter: blur(10px);
+}
+
+.flight-input {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 200px;
+}
+
+.flight-input label {
+  color: #94A3B8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.flight-input input {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 0.9rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.flight-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  background: rgba(30, 41, 59, 0.4);
+  padding: 1.5rem;
+  border-radius: 15px;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 2rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 150px;
+}
+
+.filter-group label {
+  color: #94A3B8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.filter-group select, .filter-group input[type="range"] {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 0.7rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.filter-group input[type="range"] {
+  padding: 0;
+  background: transparent;
+  accent-color: var(--primary);
+}
+
+.flight-results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.flight-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 2rem;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+}
+
+.flight-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.flight-info-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+.airline-badge {
+  background: var(--secondary);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  width: fit-content;
+}
+
+.flight-times {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.time-block h4 {
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 0.2rem;
+}
+
+.time-block p {
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.flight-duration span {
+  color: #64748B;
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
+
+.flight-book-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  padding-left: 2rem;
+}
+
+.flight-price {
+  font-size: 2.2rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.btn-select-flight {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-select-flight:hover {
+  background: #fff;
+  color: #0F172A;
+}
+
+/* Modal specific */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(10px);
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flight-modal {
+  background: #1E293B;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2.5rem;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 600px;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.close-modal {
+  position: absolute;
+  top: 1rem; right: 1.5rem;
+  background: transparent; color: #fff; font-size: 2rem; cursor: pointer;
+}
+
+.seat-map {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.8rem;
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+}
+
+.seat-btn {
+  background: #334155;
+  color: #fff;
+  border: none;
+  padding: 0.8rem 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.seat-btn:hover:not(.booked) {
+  background: var(--primary);
+  transform: scale(1.1);
+}
+
+.seat-btn.selected {
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+}
+
+.seat-btn.booked {
+  background: #0f172a;
+  color: #475569;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.booking-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
+}
+
+.eticket-container {
+  background: #fff;
+  color: #000;
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.eticket-details {
+  text-align: left;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  border: 2px dashed #CBD5E1;
+  border-radius: 10px;
+}
+
+.eticket-details p {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.barcode {
+  font-size: 2rem;
+  letter-spacing: 5px;
+  text-align: center;
+  margin-top: 1rem;
+  color: #334155;
+}

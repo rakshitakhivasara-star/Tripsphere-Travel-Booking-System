@@ -1,0 +1,127 @@
+.section-guides {
+  padding: 6rem 0;
+  background: #0B1120;
+}
+
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.guide-card {
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-card:hover {
+  transform: translateY(-5px);
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(251, 191, 36, 0.4);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.guide-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.guide-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+
+.guide-title-info h3 {
+  color: #fff;
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.guide-rating {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.guide-body {
+  flex-grow: 1;
+}
+
+.guide-bio {
+  color: #94A3B8;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.guide-languages {
+  color: #CBD5E1;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.guide-languages strong {
+  margin-right: 0.3rem;
+}
+
+.lang-dot {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+}
+
+.guide-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
+}
+
+.guide-rate {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+}
+
+.guide-rate .amount {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.guide-rate .suffix {
+  color: #64748B;
+  font-size: 0.85rem;
+}
+
+.btn-guide-hire {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-guide-hire:hover {
+  background: var(--accent);
+  color: #000;
+}
