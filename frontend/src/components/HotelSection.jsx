@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import './HotelSection.css';
 import { formatCurrencyINR } from '../utils/formatters';
 
+// Keyword-based Unsplash hotel images — always load in browsers
+
 const fallbackHotels = [
   {
     _id: 'f1',
@@ -11,7 +13,7 @@ const fallbackHotels = [
     pricePerNight: 45000,
     rating: 4.9,
     amenities: ['Spa', 'Pool', 'Free WiFi', 'Taj View'],
-    image: 'https://images.unsplash.com/photo-1548013146-72479768bbaa?q=80&w=2070'
+    image: 'https://source.unsplash.com/featured/900x600/?hotel,pool,luxury,agra'
   },
   {
     _id: 'f2',
@@ -21,7 +23,7 @@ const fallbackHotels = [
     pricePerNight: 55000,
     rating: 5.0,
     amenities: ['Lake View', 'Heritage stay', 'Boating', 'Spa'],
-    image: 'https://images.unsplash.com/photo-1590050752117-23a9d7fc6f9d?q=80&w=1974'
+    image: 'https://source.unsplash.com/featured/900x600/?palace,hotel,lake,udaipur,rajasthan'
   },
   {
     _id: 'f3',
@@ -31,7 +33,7 @@ const fallbackHotels = [
     pricePerNight: 120000,
     rating: 5.0,
     amenities: ['Private Beach', 'Personal Butler', 'Underwater Dining'],
-    image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=2070'
+    image: 'https://source.unsplash.com/featured/900x600/?dubai,luxury,hotel,burj,skyscraper'
   },
   {
     _id: 'f4',
@@ -41,7 +43,7 @@ const fallbackHotels = [
     pricePerNight: 32000,
     rating: 4.8,
     amenities: ['Heated Pool', 'Ice Rink', 'Mountain View'],
-    image: 'https://images.unsplash.com/photo-1495365200479-c4ed1d392724?q=80&w=2070'
+    image: 'https://source.unsplash.com/featured/900x600/?mountain,resort,snow,himalaya,india'
   },
   {
     _id: 'f5',
@@ -51,7 +53,7 @@ const fallbackHotels = [
     pricePerNight: 50000,
     rating: 5.0,
     amenities: ['Yoga', 'Meditation', 'Ayurveda', 'Ganges View'],
-    image: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?q=80&w=2070'
+    image: 'https://source.unsplash.com/featured/900x600/?spa,wellness,resort,yoga,india'
   },
   {
     _id: 'f6',
@@ -61,7 +63,7 @@ const fallbackHotels = [
     pricePerNight: 18000,
     rating: 4.7,
     amenities: ['Nightclub', 'Sky Lounge', '24/7 Butler'],
-    image: 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?q=80&w=1932'
+    image: 'https://source.unsplash.com/featured/900x600/?luxury,hotel,city,mumbai,india'
   },
   {
     _id: 'f7',
@@ -71,7 +73,7 @@ const fallbackHotels = [
     pricePerNight: 16000,
     rating: 4.8,
     amenities: ['Spa', 'Fine Dining', 'City View'],
-    image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=2070'
+    image: 'https://source.unsplash.com/featured/900x600/?hotel,lobby,interior,luxury,modern'
   },
   {
     _id: 'f8',
@@ -81,7 +83,7 @@ const fallbackHotels = [
     pricePerNight: 13000,
     rating: 4.8,
     amenities: ['Lake View', 'Infinity Pool', 'Ayurvedic Spa'],
-    image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=2070'
+    image: 'https://source.unsplash.com/featured/900x600/?infinity,pool,waterfront,resort,kerala'
   },
   {
     _id: 'f9',
@@ -91,7 +93,7 @@ const fallbackHotels = [
     pricePerNight: 42000,
     rating: 4.9,
     amenities: ['River Safari', 'Wildlife', 'Tribal Village Visit'],
-    image: 'https://images.unsplash.com/photo-1470075801209-17f9ec0cada6?q=80&w=1974'
+    image: 'https://source.unsplash.com/featured/900x600/?jungle,lodge,wildlife,india,nature'
   },
   {
     _id: 'f10',
@@ -101,7 +103,27 @@ const fallbackHotels = [
     pricePerNight: 24000,
     rating: 4.9,
     amenities: ['Plantation Walk', 'Falls View', 'Trekking'],
-    image: 'https://images.unsplash.com/photo-1469796466635-455ede028abb?q=80&w=2070'
+    image: 'https://source.unsplash.com/featured/900x600/?plantation,coffee,resort,coorg,india'
+  },
+  {
+    _id: 'f11',
+    name: 'Samode Palace',
+    location: 'Jaipur, Rajasthan',
+    description: 'A 475-year-old royal palace with hand-painted interiors and rooftop pool.',
+    pricePerNight: 38000,
+    rating: 4.8,
+    amenities: ['Heritage Rooms', 'Rooftop Pool', 'Royal Dining', 'Desert Safari'],
+    image: 'https://source.unsplash.com/featured/900x600/?rajasthan,palace,heritage,jaipur,hotel'
+  },
+  {
+    _id: 'f12',
+    name: 'The Leela Goa',
+    location: 'Cavelossim Beach, Goa',
+    description: 'A beachfront paradise with Portuguese-Goan architecture and lagoon pools.',
+    pricePerNight: 28000,
+    rating: 4.8,
+    amenities: ['Private Beach', 'Lagoon Pool', 'Water Sports', 'Beach Bar'],
+    image: 'https://source.unsplash.com/featured/900x600/?goa,beach,resort,tropical,india'
   }
 ];
 

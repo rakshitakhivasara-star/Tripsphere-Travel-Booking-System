@@ -2,16 +2,28 @@ import { useState, useEffect } from 'react';
 import './GuideSection.css';
 import { formatCurrencyINR } from '../utils/formatters';
 
+// Keyword-based Unsplash portrait URLs — always load in browsers
+const GUIDE_PHOTOS = [
+  'https://source.unsplash.com/featured/400x400/?indian,woman,professional,portrait',
+  'https://source.unsplash.com/featured/400x400/?indian,man,professional,portrait',
+  'https://source.unsplash.com/featured/400x400/?young,man,outdoor,adventure,portrait',
+  'https://source.unsplash.com/featured/400x400/?south,indian,woman,smiling,portrait',
+  'https://source.unsplash.com/featured/400x400/?man,nature,wildlife,guide,portrait',
+  'https://source.unsplash.com/featured/400x400/?woman,confident,professional,travel',
+  'https://source.unsplash.com/featured/400x400/?man,mountaineer,trekking,himalaya',
+  'https://source.unsplash.com/featured/400x400/?young,woman,travel,culture,smile',
+];
+
 const fallbackGuides = [
   {
     _id: '1',
     name: 'Ananya Mehta',
-    bio: 'Specialist in heritage walks, bazaars, and regional food trails across Rajasthan.',
+    bio: 'Specialist in heritage walks, bazaars, and regional food trails across Rajasthan. Certified by India Tourism.',
     languages: ['English', 'Hindi'],
     experienceYears: 8,
     rating: 4.9,
     hourlyRate: 1800,
-    profileImage: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80'
+    profileImage: GUIDE_PHOTOS[0]
   },
   {
     _id: '2',
@@ -21,21 +33,71 @@ const fallbackGuides = [
     experienceYears: 12,
     rating: 5.0,
     hourlyRate: 2200,
-    profileImage: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80'
+    profileImage: GUIDE_PHOTOS[0]
   },
   {
     _id: '3',
     name: 'Imran Khan',
-    bio: 'Adventure-focused host for Kashmir, Himachal, and Ladakh routes with strong local terrain knowledge.',
+    bio: 'Adventure-focused host for Kashmir, Himachal, and Ladakh routes with deep local terrain knowledge.',
     languages: ['English', 'Hindi', 'Urdu'],
     experienceYears: 5,
     rating: 4.8,
     hourlyRate: 1600,
-    profileImage: 'https://images.unsplash.com/photo-1531123897727-8f129e1bf98c?auto=format&fit=crop&w=400&q=80'
+    profileImage: GUIDE_PHOTOS[0]
+  },
+  {
+    _id: '4',
+    name: 'Priya Sharma',
+    bio: 'Kerala food & wellness specialist. I lead Ayurveda experiences, temple circuits, and backwater village tours.',
+    languages: ['English', 'Tamil', 'Malayalam'],
+    experienceYears: 7,
+    rating: 4.9,
+    hourlyRate: 1900,
+    profileImage: GUIDE_PHOTOS[0]
+  },
+  {
+    _id: '5',
+    name: 'Ravi Kumar',
+    bio: 'Wildlife photographer and jungle guide. Expert on tiger safaris in Ranthambore and Kanha national parks.',
+    languages: ['English', 'Hindi'],
+    experienceYears: 10,
+    rating: 4.8,
+    hourlyRate: 2000,
+    profileImage: GUIDE_PHOTOS[0]
+  },
+  {
+    _id: '6',
+    name: 'Meera Patel',
+    bio: 'Gujarat heritage specialist — stepwells, textile villages, the Rann of Kutch, and Gandhi pilgrimage routes.',
+    languages: ['English', 'Gujarati', 'Hindi'],
+    experienceYears: 9,
+    rating: 5.0,
+    hourlyRate: 2100,
+    profileImage: GUIDE_PHOTOS[0]
+  },
+  {
+    _id: '7',
+    name: 'Aditya Singh',
+    bio: 'Himalayan trekking guide certified by the Nehru Institute of Mountaineering. Specialises in Spiti and Zanskar.',
+    languages: ['English', 'Hindi', 'Tibetan'],
+    experienceYears: 15,
+    rating: 5.0,
+    hourlyRate: 2500,
+    profileImage: GUIDE_PHOTOS[0]
+  },
+  {
+    _id: '8',
+    name: 'Sneha Reddy',
+    bio: 'Hyderabad old-city historian and street-food connoisseur. Leads Charminar walks and Golconda night tours.',
+    languages: ['English', 'Telugu', 'Hindi', 'Urdu'],
+    experienceYears: 6,
+    rating: 4.7,
+    hourlyRate: 1500,
+    profileImage: GUIDE_PHOTOS[0]
   }
 ];
 
-const FALLBACK_GUIDE_IMAGE = 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80';
+const FALLBACK_GUIDE_IMAGE = GUIDE_PHOTOS[0];
 
 const GuideSection = ({ user, onRequireAuth, onInitPayment }) => {
   const [guides, setGuides] = useState([]);

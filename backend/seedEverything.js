@@ -83,22 +83,69 @@ const seedEverything = async () => {
         rating: 5.0,
         amenities: ["Lake View", "Heritage"],
         image: "https://images.unsplash.com/photo-1590050752117-23a9d7fc6f9d?q=80&w=1974"
+      },
+      {
+        name: "Wildflower Hall",
+        location: "Shimla, Himachal Pradesh",
+        description: "Stay in nature's lap with views of snow-clad Himalayas.",
+        pricePerNight: 32000,
+        rating: 4.8,
+        amenities: ["Heated Pool", "Mountain View", "Spa"],
+        image: "https://images.unsplash.com/photo-1495365200479-c4ed1d392724?q=80&w=2070"
+      },
+      {
+        name: "St. Regis Mumbai",
+        location: "Mumbai, Maharashtra",
+        description: "The highest hotel in India, offering timeless luxury.",
+        pricePerNight: 18000,
+        rating: 4.7,
+        amenities: ["Sky Lounge", "24/7 Butler", "Nightclub"],
+        image: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?q=80&w=1932"
+      },
+      {
+        name: "Grand Hyatt Kochi Bolgatty",
+        location: "Kochi, Kerala",
+        description: "Waterfront resort offering views of the Vembanad Lake.",
+        pricePerNight: 13000,
+        rating: 4.8,
+        amenities: ["Lake View", "Infinity Pool", "Ayurvedic Spa"],
+        image: "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=2070"
       }
     ]);
     console.log("🏨 Hotels seeded.");
 
     // 6. Seed Tour Packages
-    const dests = await Destination.find().limit(2);
+    const dests = await Destination.find().limit(3);
     await TourPackage.create([
       {
         title: "Golden Triangle Special",
-        destination: dests[0]._id,
+        destination: dests[0]?._id,
         durationDays: 5,
         price: 25000,
         description: "Heritage tour of Delhi, Agra, Jaipur.",
         highlights: ["Taj Mahal", "Amer Fort"],
         includes: ["Hotel", "Guide"],
-        image: "https://images.unsplash.com/photo-1564507595616-b309f905085e?q=80&w=2070"
+        image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        title: "Kerala Backwaters Retreat",
+        destination: dests[1]?._id || dests[0]?._id,
+        durationDays: 7,
+        price: 24900,
+        description: "Houseboat journeys through pristine backwaters.",
+        highlights: ["Houseboat stay", "Village tour", "Sunset cruise"],
+        includes: ["Breakfast", "Local Transport", "Guide"],
+        image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        title: "Rajasthan Royal Circuit",
+        destination: dests[2]?._id || dests[0]?._id,
+        durationDays: 6,
+        price: 28900,
+        description: "Explore forts, palaces, and desert camps of Rajasthan.",
+        highlights: ["Fort tours", "Desert camp", "Heritage stays"],
+        includes: ["Heritage hotel", "Breakfast", "Private transport"],
+        image: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80"
       }
     ]);
     console.log("🏝️ Packages seeded.");

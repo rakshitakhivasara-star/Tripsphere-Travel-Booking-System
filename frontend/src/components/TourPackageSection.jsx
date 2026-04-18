@@ -8,7 +8,7 @@ const fallbackPackages = [
     title: 'Kerala Backwaters Retreat',
     durationDays: 7,
     price: 24900,
-    image: 'https://images.unsplash.com/photo-1621644053916-2e4c666e1239?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80',
     highlights: ['Houseboat stay', 'Village tour', 'Sunset cruise'],
     includes: ['Breakfast', 'Local Transport', 'Guide'],
     itinerary: [
@@ -43,6 +43,49 @@ const fallbackPackages = [
       { day: 1, title: 'Arrival in Jaipur', activities: 'Check-in and evening bazaar visit.' },
       { day: 2, title: 'Amber Fort & City Palace', activities: 'Guided royal heritage tour.' },
       { day: 3, title: 'Jaisalmer Desert Evening', activities: 'Cultural show and desert dinner.' }
+    ]
+  },
+  {
+    _id: '4',
+    title: 'Goa Beach Holiday',
+    durationDays: 4,
+    price: 18500,
+    image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80',
+    highlights: ['Beach hopping', 'Water sports', 'Nightlife'],
+    includes: ['Beach resort', 'Breakfast', 'Airport transfer'],
+    itinerary: [
+      { day: 1, title: 'Arrival in Goa', activities: 'Check-in at beach resort, sunset walk at Baga Beach.' },
+      { day: 2, title: 'North Goa Explorer', activities: 'Visit Fort Aguada, Anjuna Flea Market, and water sports.' },
+      { day: 3, title: 'South Goa Serenity', activities: 'Palolem Beach, dolphin spotting, and spice plantation tour.' },
+      { day: 4, title: 'Departure', activities: 'Leisure morning and airport transfer.' }
+    ]
+  },
+  {
+    _id: '5',
+    title: 'Varanasi Spiritual Journey',
+    durationDays: 3,
+    price: 14900,
+    image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=80',
+    highlights: ['Ganga Aarti', 'Temple visits', 'Boat ride at dawn'],
+    includes: ['Hotel', 'Guide', 'Meals'],
+    itinerary: [
+      { day: 1, title: 'Arrival in Varanasi', activities: 'Evening Ganga Aarti ceremony at Dashashwamedh Ghat.' },
+      { day: 2, title: 'Sacred City Tour', activities: 'Sunrise boat ride, Kashi Vishwanath Temple, and silk weaving.' },
+      { day: 3, title: 'Sarnath Excursion', activities: 'Visit the Buddhist pilgrimage site and departure.' }
+    ]
+  },
+  {
+    _id: '6',
+    title: 'Northeast Adventure Trail',
+    durationDays: 8,
+    price: 35900,
+    image: 'https://images.unsplash.com/photo-1571536802807-30451e3955d8?auto=format&fit=crop&w=1200&q=80',
+    highlights: ['Monasteries', 'Mountain passes', 'Living bridges'],
+    includes: ['All meals', 'Jeep safari', 'Permits'],
+    itinerary: [
+      { day: 1, title: 'Arrival in Gangtok', activities: 'Check-in and MG Marg evening walk.' },
+      { day: 2, title: 'Tsomgo Lake & Nathu La', activities: 'High altitude lake visit and border pass excursion.' },
+      { day: 3, title: 'Pelling & Ravangla', activities: 'Buddha Park, Skywalk, and Kanchenjunga views.' }
     ]
   }
 ];
@@ -240,7 +283,15 @@ const TourPackageSection = ({ user, onRequireAuth, onInitPayment }) => {
               ) : (
                 filteredPackages.map((pkg, index) => (
                   <div key={pkg._id || index} className={`tour-card animate-fade-up delay-${(index % 3) + 1}`}>
-                    <div className="tour-image" style={{ backgroundImage: `url(${pkg.image || FALLBACK_PACKAGE_IMAGE})` }}>
+                    <div className="tour-image">
+                      <img 
+                        src={pkg.image || FALLBACK_PACKAGE_IMAGE} 
+                        alt={pkg.title} 
+                        className="tour-img-element"
+                        onError={(e) => { e.target.src = FALLBACK_PACKAGE_IMAGE; }}
+                        loading="lazy"
+                      />
+                      <div className="tour-image-overlay"></div>
                       <div className="tour-duration">{pkg.durationDays} Days</div>
                     </div>
                     <div className="tour-info">

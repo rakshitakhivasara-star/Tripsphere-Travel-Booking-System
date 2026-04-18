@@ -1,36 +1,69 @@
 import React from 'react';
 import './BlogSection.css';
 
+// Stable Pexels CDN URLs for blog post images
+const BP = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
+
 const BLOG_POSTS = [
   {
     id: 1,
     title: "Hidden Gems of Rajasthan: Beyond the Forts",
-    excerpt: "Discover the secret stepwells and vibrant traditional crafts that tourists often miss in the Pink City...",
+    excerpt: "Discover the secret stepwells, vibrant bazaars, and traditional crafts that most tourists miss in the Pink City and its surroundings.",
     author: "Arjun Sharma",
     date: "April 12, 2024",
-    image: "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=800&q=80",
+    image: BP(3581823),   // Rajasthan fort / pink city
     readTime: "5 min read",
     tag: "Culture"
   },
   {
     id: 2,
     title: "A Foodie's Guide to Old Delhi's Street Food",
-    excerpt: "From the spicy paranthas of Gali Paranthe Wali to the sweet Jalebis, embark on a culinary journey...",
+    excerpt: "From the spicy paranthas of Gali Paranthe Wali to the sweet Jalebis of Chandni Chowk — embark on an unforgettable culinary journey.",
     author: "Priya Das",
     date: "April 10, 2024",
-    image: "https://images.unsplash.com/photo-1585933423012-b4425dd0c917?auto=format&fit=crop&w=800&q=80",
+    image: BP(1640777),   // Indian street food colourful
     readTime: "8 min read",
     tag: "Food"
   },
   {
     id: 3,
     title: "Backpacking through the Himalayas on a Budget",
-    excerpt: "How I traveled across Spiti Valley and Manali with less than 20,000 INR. Tips on local stays...",
+    excerpt: "How I traveled across Spiti Valley and Manali with less than ₹20,000. Tips on local homestays, cheap permits, and hidden trails.",
     author: "Rohan Varma",
     date: "April 8, 2024",
-    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80",
+    image: BP(1366919),   // Himalayan mountain trekking
     readTime: "6 min read",
     tag: "Adventure"
+  },
+  {
+    id: 4,
+    title: "Kerala's Backwaters: A Houseboat Diary",
+    excerpt: "Floating through Alleppey's emerald canals on a traditional kettuvallam — sunsets, fresh fish curry, and absolute silence.",
+    author: "Meera Iyer",
+    date: "March 25, 2024",
+    image: BP(1007657),   // Kerala backwater houseboat
+    readTime: "7 min read",
+    tag: "Nature"
+  },
+  {
+    id: 5,
+    title: "Varanasi at Dawn: A Spiritual Awakening",
+    excerpt: "Taking a boat down the Ganges as the Ganga Aarti lamps flicker in the mist — a morning that changes how you see life forever.",
+    author: "Siddharth Rao",
+    date: "March 18, 2024",
+    image: BP(3537383),   // Varanasi ghats oil lamps
+    readTime: "5 min read",
+    tag: "Spiritual"
+  },
+  {
+    id: 6,
+    title: "Goa Beyond the Beaches: Churches, Spice Farms & Waterfalls",
+    excerpt: "The Portuguese heritage, colonial churches, aromatic spice plantations, and the hidden roar of Dudhsagar — Goa's quieter, richer side.",
+    author: "Natasha Fernandes",
+    date: "March 10, 2024",
+    image: BP(962464),    // Goa tropical beach palms
+    readTime: "9 min read",
+    tag: "Explore"
   }
 ];
 

@@ -5,6 +5,7 @@ const destinationSchema = new mongoose.Schema({
   country: String,
   description: String,
   image: String,
+  fallbackColor: String,
   price: Number,
   rating: Number,
   bestTime: String,
